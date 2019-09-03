@@ -16,27 +16,30 @@ Examples of existing tools:
 
 ### geometry-based layout evaluation
 
-Both GT and prediction are represented as PAGE-XML annotation. Specifically, we are using polygon coordinates and the segment and `@type` classification of the elements. We compare segments by extent and class, considering the following _error cases_:
-   * Merge of two or more neighbouring segments  
+Both GT and prediction are represented as PAGE-XML annotation. Specifically, we are using polygon coordinates and the segment and `@type` classification of the elements. We compare segments by extent and class, considering the following __error cases__:
+   * _Merge_ of two or more neighbouring segments  
      (predicted segment overlaps multiple GT segments)  
-     * Sub-case: Allowable merge.
-   * Split of a segment into two or more  
+     * Sub-case: _Allowable Merge_  
+       (predicted segment equals GT segments if concatenated by reading-order / textline-order, e.g. 2 left-to-right top-to-bottom blocks above each other)
+   * _Split_ of a segment into two or more  
      (GT segment overlaps multiple predicted segments)  
-     * Sub-case: Allowable split.
-   * Miss of a segment  
+     * Sub-case: _Allowable Split_  
+       (GT segment equals predicted segments if concatenated by reading-order / textline-order, e.g. 2 left-to-right top-to-bottom blocks above each other)
+   * _Miss_ of a segment  
      (false negative; GT segment has no overlapping predicted segment)
-   * Partial miss of a segment  
+   * _Partial Miss_ of a segment  
      (false negative; GT segment has no overlapping predicted segment without significant gaps)
-   * False detection of a segment  
+   * _False Detection_ of a segment  
      (false positive; no GT segment overlaps predicted segment)
-   * Misclassification of a segment  
+   * _Misclassification_ of a segment  
      (GT segment overlapping predicted segment do not belong to the same class or type)
   
-Evaluation calculates area or foreground pixel error rates for all error cases, aggregated over segment types and/or error cases, and weighted by scenario-specific _evaluation profiles_.
+Evaluation calculates error rates for all error cases relative to segment full area or segment foreground area, aggregated over segment types and/or error cases, and weighted by scenario-specific __evaluation profiles__. In addition, pixel-based precision/recall/F-measure are also given, either _strict_ (with classification) or _non-strict_ (only geometry).
    
 Examples of existing tools:
 * [PRImA Layout Evaluation Tool](https://www.primaresearch.org/tools/PerformanceEvaluation)  
   → only Windows binary, but...
+* [Transkribus baseline evaluation](https://github.com/Transkribus/TranskribusBaseLineEvaluationScheme/tree/master/src/main/java/eu/transkribus/baselineevaluationscheme)
 
 ## Considerations
 
@@ -45,4 +48,4 @@ Examples of existing tools:
 * PAGE-XML GT allows identifying individual segments (distinguishing them from neighbours), while image GT does not (e.g. lines could be labelled incrementally, but that would make comparison difficult).
 * We probably have to implement both approaches anyway, to get comparable across different kinds of (new / already published) datasets.
 * For the pixel-based evaluation approach, as for the [NN segmentation itself](https://github.com/OCR-D/ocrd_segment/wiki/ModelDrivenSegmentation#interfacepackaging), it is probably best to wrap around an image-only API.
-* We should also explicitly support the error metric used by [our NN segmentation](ModelDrivenSegmentation) in its objective function.
+* We should also explicitly support the error metric used by our [NN segmentation](ModelDrivenSegmentation) in its objective function.
