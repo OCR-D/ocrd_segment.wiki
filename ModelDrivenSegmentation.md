@@ -13,6 +13,10 @@
 - https://github.com/dhlab-epfl/dhSegment
 - https://github.com/mjenckel/LAYoutERkennung
 
+## Related tutorials or blog posts
+
+- https://fairyonice.github.io/Learn-about-Fully-Convolutional-Networks-for-semantic-segmentation.html
+
 ## Model
 
 ## Interface/Packaging
