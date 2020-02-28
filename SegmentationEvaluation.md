@@ -6,7 +6,7 @@ This is about plans to implement a OCR-D processor for OLR evaluation. There are
 
 Both GT and prediction are presented as images, with (specially coded) color values as (multi-class) classification, e.g. foreground vs background, text vs graphics vs background, line labels vs background etc. 
    
-Evaluation calculates statistics of the usual (multi-class) error measures, e.g. precision, recall, F measure, accuracy/success rate, Jaccard index etc.
+Evaluation calculates statistics of the usual (multi-class) error measures, e.g. precision, recall, F measure, class-averaged accuracy/success rate (mACC), frequency-weighted Jaccard index (fwIoU), average precision over confidence levels ([mAP](https://medium.com/@jonathan_hui/map-mean-average-precision-for-object-detection-45c121a31173)) etc.
    
 Examples of existing tools:
 * [DIVA Layout Analysis Evaluator](https://github.com/DIVA-DIA/DIVA_Layout_Analysis_Evaluator)  
