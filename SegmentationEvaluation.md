@@ -38,7 +38,7 @@ Evaluation calculates error rates for all error cases relative to segment full a
    
 Examples of existing tools:
 * [PRImA Layout Evaluation Tool](https://www.primaresearch.org/tools/PerformanceEvaluation)  
-  → only Windows binary, but...
+  → only Windows binary, but... [partial sources](https://github.com/PRImA-Research-Lab/prima-layout-eval)
 * [Transkribus baseline evaluation](https://github.com/Transkribus/TranskribusBaseLineEvaluationScheme/tree/master/src/main/java/eu/transkribus/baselineevaluationscheme)
 
 ## Considerations
