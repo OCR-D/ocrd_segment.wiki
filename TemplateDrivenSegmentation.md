@@ -27,7 +27,7 @@ We could either approach this as a machine learning problem in itself (using neu
 
 #### As a classical optimization task
 
-Since the template is merely a structural description, and input images have concrete substance to be abstracted from, we first need to transform both into a shared representation. Let's assume _binary textline masks_ can do that for us:
+Since the template is merely a structural description, and input images have concrete substance to be abstracted from, we first need to transform both into a robust shared representation. Let's assume _binary textline masks_ can do that for us:
 
 1. convert the template PAGE into a binary mask depicting where its textlines are
 2. binarize the input image, do a coarse textline detection, convert to a binary mask (and apply some morphological closing or dilation)
@@ -43,6 +43,8 @@ Since the template is merely a structural description, and input images have con
    - via [corner detection](https://scikit-image.org/docs/0.17.x/auto_examples/features_detection/plot_corner.html#sphx-glr-auto-examples-features-detection-plot-corner-py) on the masks
    - via [ORB](https://scikit-image.org/docs/0.17.x/auto_examples/features_detection/plot_orb.html#sphx-glr-auto-examples-features-detection-plot-orb-py) on the masks
 
+(Simplified example of the correlation method, without scaling and compensating for skew externally: [Census project](https://www.primaresearch.org/publications/HIP2017_Clausner_Census1961).)
+
 ### Classification
 
-Another aspect is matching against different templates to achieve classification, including **rejection**. This could be easily achieved by all alignment methods mentioned above by way of their alignment score (correlation / difference / ...). Precomputing distances between all the templates would help avoid unnecessary computational cost – again, cf. [here](https://ieeexplore.ieee.org/abstract/document/1227996).
+Another aspect is matching against different templates to achieve **page classification**, including **rejection**. This could be easily achieved by all alignment methods mentioned above by way of their alignment score (correlation / difference / ...). Precomputing distances between all the templates would help avoid unnecessary computational cost – again, cf. [here](https://ieeexplore.ieee.org/abstract/document/1227996).
