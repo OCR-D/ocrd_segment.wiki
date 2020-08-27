@@ -39,5 +39,10 @@ Since the template is merely a structural description, and input images have con
      4. compensate the input mask's rotation and scaling accordingly
      5. find the phase with maximal cross-correlation in the mask images (which yields the x-offset from the x-coordiante and the y-offset from the y-coordinate)
      6. compensate the input image's rotation, scaling and translation accordingly, then apply template annotation to it
+   - via [projection profiles](https://ieeexplore.ieee.org/abstract/document/1227996) analogously
    - via [corner detection](https://scikit-image.org/docs/0.17.x/auto_examples/features_detection/plot_corner.html#sphx-glr-auto-examples-features-detection-plot-corner-py) on the masks
    - via [ORB](https://scikit-image.org/docs/0.17.x/auto_examples/features_detection/plot_orb.html#sphx-glr-auto-examples-features-detection-plot-orb-py) on the masks
+
+### Classification
+
+Another aspect is matching against different templates to achieve classification, including **rejection**. This could be easily achieved by all alignment methods mentioned above by way of their alignment score (correlation / difference / ...). Precomputing distances between all the templates would help avoid unnecessary computational cost – again, cf. [here](https://ieeexplore.ieee.org/abstract/document/1227996).
