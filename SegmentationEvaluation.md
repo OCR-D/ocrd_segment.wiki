@@ -43,9 +43,11 @@ Examples of existing tools:
 
 ## Considerations
 
-* PAGE-XML annotated GT can (in general) be converted to image GT – the reverse is not true, that's why PAGE-XML GT is not as easy to come by. 
+* PAGE-XML annotated GT can (in general, provided that segments of the same hierarchy level do not overlap) be converted to image GT (i.e. colour-coded label maps). The reverse is not true, that's why PAGE-XML GT is not as easy to come by. 
 * Conversion takes some computation time. Image GT takes (much) more space than PAGE-XML GT.
-* PAGE-XML GT allows identifying individual segments (distinguishing them from neighbours), while image GT does not (e.g. lines could be labelled incrementally, but that would make comparison difficult).
+* PAGE-XML GT allows identifying individual segments (distinguishing them from neighbours, even if they touch or overlap), while image GT does not (e.g. lines could be labelled incrementally, but that would make comparison difficult).
 * We probably have to implement both approaches anyway, to get comparable across different kinds of (new / already published) datasets.
 * For the pixel-based evaluation approach, as for the [NN segmentation itself](https://github.com/OCR-D/ocrd_segment/wiki/ModelDrivenSegmentation#interfacepackaging), it is probably best to wrap around an image-only API.
 * We should also explicitly support the error metric used by our [NN segmentation](ModelDrivenSegmentation) in its objective function.
+* Computing overlaps between each pair of segments can take a lot of time (needs to be implemented efficiently).
+* Evaluation results should not only contain metrics/measures, but also the actual matches. PRImA's [layout evaluation schema](http://schema.primaresearch.org/PAGE/eval/layout/2019-07-15) seems most suited for this (but the only GUI so far is LayoutEval itself).
